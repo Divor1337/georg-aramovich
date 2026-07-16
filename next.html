@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#123c32">
   <title>Правила денег — Георгий Арамович</title>
   <meta name="description" content="Электронная книга Георгия Арамовича: 14 правил обращения с деньгами и 6 рабочих листов для наведения порядка в личных финансах.">
@@ -34,10 +34,23 @@
     html {
       scroll-behavior: smooth;
       background: var(--cream);
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: hidden;
+      overflow-x: clip;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       color: var(--ink);
       background:
         radial-gradient(900px 520px at 95% 4%, rgba(199, 164, 91, .18), transparent 62%),
@@ -48,9 +61,47 @@
       line-height: 1.68;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      overflow-x: clip;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
     }
 
     a { color: inherit; }
+
+    main,
+    header,
+    footer,
+    section {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, p, a, span, li {
+      overflow-wrap: break-word;
+    }
+
+    :where(
+      .nav,
+      .hero-card,
+      .hero-meta,
+      .hero-actions,
+      .book-stage,
+      .steps,
+      .step--wide,
+      .why-grid,
+      .author-grid,
+      .offer-grid,
+      .format-grid,
+      .worksheets,
+      .footer-row,
+      .mobile-buy
+    ) > * {
+      min-width: 0;
+      max-width: 100%;
+    }
 
     .progress {
       position: fixed;
@@ -72,6 +123,8 @@
 
     .container {
       width: min(var(--container), calc(100% - 40px));
+      max-width: calc(100% - 40px);
+      min-width: 0;
       margin-inline: auto;
     }
 
@@ -104,6 +157,7 @@
       font-size: 13px;
       font-weight: 700;
       letter-spacing: .01em;
+      white-space: nowrap;
       backdrop-filter: blur(14px);
       transition: transform .2s ease, border-color .2s ease, background .2s ease;
     }
@@ -147,6 +201,8 @@
       min-height: 690px;
       padding: clamp(46px, 7vw, 92px);
       overflow: hidden;
+      max-width: 100%;
+      min-width: 0;
       color: #fffdf8;
       background:
         radial-gradient(600px 420px at 86% 24%, rgba(231, 207, 151, .16), transparent 66%),
@@ -251,6 +307,11 @@
       background: linear-gradient(135deg, #ebd49e, var(--gold));
       box-shadow: 0 16px 38px rgba(199, 164, 91, .22);
       text-decoration: none;
+      max-width: 100%;
+      min-width: 0;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
       font-size: 14px;
       font-weight: 800;
       transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
@@ -276,8 +337,13 @@
     .book-stage {
       display: grid;
       place-items: center;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       min-height: 500px;
       perspective: 1200px;
+      overflow: hidden;
+      overflow: clip;
     }
 
     .book-shadow {
@@ -294,6 +360,7 @@
     .book {
       position: relative;
       width: min(310px, 74vw);
+      max-width: calc(100% - 56px);
       aspect-ratio: 3 / 4.25;
       transform: rotateY(-17deg) rotateX(3deg) rotateZ(2deg);
       transform-style: preserve-3d;
@@ -413,6 +480,8 @@
 
     .reading-column {
       width: min(760px, 100%);
+      max-width: 100%;
+      min-width: 0;
       margin-inline: auto;
     }
 
@@ -800,6 +869,9 @@
       position: fixed;
       left: 12px;
       right: 12px;
+      width: auto;
+      max-width: calc(100vw - 24px);
+      min-width: 0;
       bottom: calc(10px + env(safe-area-inset-bottom));
       z-index: 900;
       align-items: center;
@@ -812,10 +884,23 @@
       background: rgba(9,39,31,.94);
       box-shadow: 0 18px 55px rgba(9,39,31,.32);
       backdrop-filter: blur(16px);
+      overflow: hidden;
     }
 
-    .mobile-buy span { font-size: 12px; font-weight: 800; }
-    .mobile-buy .btn { min-height: 46px; padding: 0 18px; font-size: 12px; }
+    .mobile-buy span {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .mobile-buy .btn {
+      flex: 0 1 auto;
+      min-height: 46px;
+      padding: 0 18px;
+      font-size: 12px;
+    }
 
     @media (max-width: 900px) {
       .hero-card { grid-template-columns: 1fr; gap: 28px; padding: 68px 48px; }
@@ -830,23 +915,50 @@
 
     @media (max-width: 680px) {
       body { font-size: 15px; }
-      .container { width: min(100% - 24px, var(--container)); }
+      .container {
+        width: calc(100% - 24px);
+        max-width: calc(100% - 24px);
+      }
       .site-header { padding: 15px 0; }
       .header-mark { display: none; }
-      .header-price { padding-inline: 12px; }
+      .nav { gap: 8px; }
+      .back-link,
+      .header-price {
+        min-height: 38px;
+        padding-inline: 11px;
+        font-size: 11px;
+      }
       .hero { padding: 10px 0 52px; }
       .hero-card { min-height: auto; padding: 53px 22px 45px; border-radius: 28px; }
       .hero-card::after { inset: 11px; border-radius: 20px; }
       .eyebrow { font-size: 9px; }
-      h1 { font-size: clamp(52px, 18vw, 76px); }
+      h1 {
+        max-width: 100%;
+        font-size: clamp(45px, 16vw, 72px);
+        line-height: .88;
+      }
       .hero-lead { margin-top: 22px; font-size: 17px; }
       .hero-note { max-width: 240px; }
+      .hero-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-actions .btn { width: 100%; padding-inline: 18px; }
+      .hero-actions .hero-note { align-self: center; }
       .book-stage { min-height: 390px; }
-      .book { width: 230px; }
+      .book {
+        width: min(230px, calc(100% - 42px));
+        max-width: calc(100% - 42px);
+        transform: rotateY(-11deg) rotateX(2deg) rotateZ(1deg);
+      }
+      .book-stage:hover .book { transform: rotateY(-8deg) rotateX(1deg); }
+      .book::before { right: -20px; width: 20px; }
+      .book::after { right: -14px; bottom: -20px; height: 21px; }
       .book-cover { padding: 27px 23px; }
       .section { padding: 68px 0; }
       .section--tight { padding-top: 20px; }
-      h2 { font-size: 47px; }
+      h2 { max-width: 100%; font-size: clamp(39px, 13vw, 47px); }
       .prose p { font-size: 16px; line-height: 1.72; }
       .statement { margin: 31px 0; padding: 25px 24px 25px 62px; font-size: 26px; }
       .statement::before { left: 25px; top: 30px; width: 16px; height: 16px; }
@@ -861,6 +973,18 @@
       .footer-row a { display: inline-block; margin-top: 12px; }
       .mobile-buy { display: flex; }
       footer { padding-bottom: 125px; }
+    }
+
+    @media (max-width: 360px) {
+      .header-price { display: none; }
+      .nav { justify-content: flex-start; }
+      .hero-card { padding-inline: 18px; }
+      h1 { font-size: clamp(43px, 16vw, 56px); }
+      .hero-lead { font-size: 16px; }
+      .meta-pill { padding-inline: 10px; font-size: 11px; }
+      .step h3 { font-size: 28px; hyphens: auto; }
+      .mobile-buy { left: 8px; right: 8px; max-width: calc(100vw - 16px); padding-left: 14px; }
+      .mobile-buy .btn { padding-inline: 14px; }
     }
 
     @media (prefers-reduced-motion: reduce) {

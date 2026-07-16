@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#173f35">
 
   <title>Принципы денег — Георгий Арамович</title>
@@ -39,6 +39,13 @@
     html {
       scroll-behavior: smooth;
       background: var(--cream);
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     body {
@@ -51,9 +58,30 @@
       font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 17px;
       line-height: 1.72;
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       overflow-x: hidden;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+    }
+
+    main {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+      overscroll-behavior-x: none;
+    }
+
+    img, svg, video, canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
     }
 
     a { color: inherit; }
@@ -121,14 +149,15 @@
       text-transform: uppercase;
     }
 
-    main { display: block; }
-
     .hero {
       position: relative;
       width: min(var(--container), calc(100% - 40px));
       margin: 0 auto;
       padding: clamp(78px, 10vw, 142px) 0 clamp(76px, 9vw, 124px);
       text-align: center;
+      isolation: isolate;
+      overflow: hidden;
+      overflow: clip;
     }
 
     .hero::before,
@@ -193,6 +222,13 @@
       text-transform: uppercase;
     }
 
+    h1 span {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      white-space: nowrap;
+    }
+
     .hero-lead {
       max-width: 760px;
       margin: 38px auto 0;
@@ -255,6 +291,14 @@
       width: min(var(--container), calc(100% - 40px));
       margin: 0 auto;
       padding: clamp(74px, 9vw, 126px) 0;
+    }
+
+    .site-header > *,
+    .opening-inner > *,
+    .principles-head > *,
+    .principle > *,
+    .book-inner > * {
+      min-width: 0;
     }
 
     .section-kicker {
@@ -404,6 +448,7 @@
       font-weight: 600;
       letter-spacing: -.025em;
       line-height: 1;
+      overflow-wrap: anywhere;
     }
 
     .principle-copy p {
@@ -531,6 +576,8 @@
     .book-visual {
       display: grid;
       place-items: center;
+      width: 100%;
+      max-width: 100%;
       perspective: 1100px;
     }
 
@@ -748,7 +795,12 @@
       .brand-mark { width: 30px; font-size: 17px; }
       .header-note { font-size: 9px; }
 
-      h1 { font-size: clamp(49px, 18vw, 78px); }
+      h1 {
+        width: 100%;
+        font-size: clamp(43px, 14vw, 60px);
+        letter-spacing: -.045em;
+        line-height: .84;
+      }
 
       .hero { padding-top: 72px; padding-bottom: 76px; }
       .hero-lead { margin-top: 29px; font-size: 27px; }
@@ -788,6 +840,34 @@
       .button { width: 100%; }
     }
 
+    @media (max-width: 360px) {
+      .site-header,
+      .hero,
+      .opening-inner,
+      .principles,
+      .book-inner {
+        width: calc(100% - 24px);
+      }
+
+      .header-note { display: none; }
+
+      h1 {
+        font-size: clamp(43px, 15.5vw, 54px);
+        letter-spacing: -.05em;
+      }
+
+      .hero-lead { font-size: 24px; }
+      .opening h2 { font-size: 40px; }
+      .opening-quote { padding: 21px 19px; font-size: 24px; }
+      .principles-head h2 { font-size: 42px; }
+      .principle-copy h3 { font-size: 32px; }
+      .principle-statement { font-size: 23px; }
+      .conclusion { padding-right: 12px; padding-left: 12px; }
+      .conclusion h2 { font-size: 39px; }
+      .book-copy h2 { font-size: 42px; }
+      .book { width: min(232px, 75vw); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -812,7 +892,7 @@
   <main id="content">
     <section class="hero" aria-labelledby="page-title">
       <p class="eyebrow">Коротко о главном</p>
-      <h1 id="page-title">Принципы денег</h1>
+      <h1 id="page-title"><span>Принципы</span><span>денег</span></h1>
       <p class="hero-lead">Почему к одним людям деньги приходят легко и стабильно, а другие годами качаются на качелях, когда деньги то есть, то нет?</p>
       <a class="scroll-cue" href="#why"><span aria-hidden="true">↓</span> Читать</a>
     </section>

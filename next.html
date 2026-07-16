@@ -334,6 +334,90 @@
       line-height: 1.5;
     }
 
+    .purchase-consent {
+      width: 100%;
+      max-width: 610px;
+      min-width: 0;
+      margin-top: 17px;
+      padding: 15px 16px;
+      border: 1px solid rgba(231,207,151,.22);
+      border-radius: 17px;
+      background: rgba(255,255,255,.045);
+      text-align: left;
+      transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .consent-title {
+      margin: 0 0 10px;
+      color: rgba(255,253,248,.68);
+      text-transform: uppercase;
+      font-size: 9px;
+      line-height: 1.4;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .consent-item {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      align-items: start;
+      gap: 9px;
+    }
+
+    .consent-item + .consent-item { margin-top: 8px; }
+
+    .consent-item input {
+      width: 17px;
+      height: 17px;
+      min-width: 17px;
+      margin: 2px 0 0;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .consent-item input:focus-visible {
+      outline: 3px solid rgba(231,207,151,.45);
+      outline-offset: 3px;
+    }
+
+    .consent-copy {
+      min-width: 0;
+      color: rgba(255,253,248,.66);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .consent-copy label { cursor: pointer; }
+
+    .consent-copy a {
+      color: var(--gold-light);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: rgba(231,207,151,.45);
+      text-underline-offset: 2px;
+    }
+
+    .consent-alert {
+      margin: 10px 0 0;
+      color: #ffd6ca;
+      font-size: 10px;
+      line-height: 1.45;
+      font-weight: 750;
+    }
+
+    .consent-alert[hidden] { display: none; }
+
+    .purchase-consent.has-error {
+      border-color: rgba(255,174,151,.82);
+      background: rgba(130,42,24,.16);
+      box-shadow: 0 0 0 3px rgba(255,174,151,.10);
+    }
+
+    .purchase-consent.is-complete {
+      border-color: rgba(231,207,151,.42);
+      background: rgba(231,207,151,.075);
+    }
+
     .book-stage {
       display: grid;
       place-items: center;
@@ -828,6 +912,7 @@
     }
 
     .price-card .btn { width: 100%; margin-top: 20px; }
+    .price-card .purchase-consent { margin-top: 22px; }
 
     .included {
       display: grid;
@@ -847,7 +932,7 @@
     .included li::before { content: "—"; color: var(--gold); }
 
     footer {
-      padding: 34px 0 110px;
+      padding: 30px 0 40px;
       color: rgba(255,253,248,.47);
       background: var(--forest-deep);
       font-size: 11px;
@@ -862,7 +947,25 @@
     }
 
     .footer-row p { max-width: 760px; margin: 0; }
-    .footer-row a { color: var(--gold-light); text-decoration: none; white-space: nowrap; }
+    .footer-row a { color: var(--gold-light); text-decoration: none; }
+
+    .footer-copy {
+      display: grid;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 18px;
+    }
+
+    .footer-links a:hover,
+    .seller-details a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .seller-details { color: rgba(255,253,248,.37); }
+
+    .footer-back { white-space: nowrap; }
 
     .mobile-buy {
       display: none;
@@ -893,6 +996,23 @@
       font-size: 12px;
       font-weight: 800;
       line-height: 1.35;
+    }
+
+    .mobile-buy-copy {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .mobile-buy-copy span { display: block; }
+
+    .mobile-buy-copy a {
+      display: inline-block;
+      margin-top: 2px;
+      color: var(--gold-light);
+      font-size: 9px;
+      line-height: 1.2;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     .mobile-buy .btn {
@@ -946,6 +1066,10 @@
       }
       .hero-actions .btn { width: 100%; padding-inline: 18px; }
       .hero-actions .hero-note { align-self: center; }
+      .purchase-consent { padding: 14px; }
+      .consent-copy { font-size: 11px; }
+      .consent-item { grid-template-columns: 22px minmax(0, 1fr); }
+      .consent-item input { width: 19px; height: 19px; min-width: 19px; }
       .book-stage { min-height: 390px; }
       .book {
         width: min(230px, calc(100% - 42px));
@@ -970,7 +1094,7 @@
       .price-card { padding: 30px 24px; }
       .offer { padding: 75px 0 95px; }
       .footer-row { display: block; }
-      .footer-row a { display: inline-block; margin-top: 12px; }
+      .footer-back { display: inline-block; margin-top: 18px; }
       .mobile-buy { display: flex; }
       footer { padding-bottom: 125px; }
     }
@@ -1019,8 +1143,20 @@
               <span class="meta-pill">Чтение в своём темпе</span>
             </div>
             <div class="hero-actions">
-              <a class="btn" data-pay href="https://app.lava.top/products/356633a5-336a-48ff-8fd7-8bb95dea2810" rel="nofollow sponsored">Получить книгу · 1 990 ₽</a>
+              <a class="btn" data-pay href="#purchase-consents-main" rel="nofollow sponsored">Купить книгу · 1 990 ₽</a>
               <span class="hero-note">Один формат. Одна цена. Без дополнительных тарифов.</span>
+            </div>
+            <div class="purchase-consent" data-consent-block role="group" aria-labelledby="hero-consent-title">
+              <p class="consent-title" id="hero-consent-title">Перед переходом к оплате</p>
+              <div class="consent-item">
+                <input id="hero-consent-offer" type="checkbox" data-consent="offer" autocomplete="off" aria-describedby="hero-consent-alert">
+                <div class="consent-copy"><label for="hero-consent-offer">Я ознакомился(ась) и принимаю </label><a data-internal href="offer.html" target="_blank" rel="noopener">Публичную оферту</a><span>, включая условия доступа и возврата.</span></div>
+              </div>
+              <div class="consent-item">
+                <input id="hero-consent-privacy" type="checkbox" data-consent="privacy" autocomplete="off" aria-describedby="hero-consent-alert">
+                <div class="consent-copy"><label for="hero-consent-privacy">Я ознакомился(ась) с </label><a data-internal href="privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a><span>.</span></div>
+              </div>
+              <p class="consent-alert" id="hero-consent-alert" aria-live="polite" hidden>Чтобы перейти к оплате, отметьте обе галочки.</p>
             </div>
           </div>
 
@@ -1229,7 +1365,19 @@
             <li>Электронный формат</li>
             <li>Один вариант без дополнительных тарифов</li>
           </ul>
-          <a class="btn" data-pay href="https://app.lava.top/products/356633a5-336a-48ff-8fd7-8bb95dea2810" rel="nofollow sponsored">Получить «Правила денег»</a>
+          <a class="btn" data-pay href="#purchase-consents-main" rel="nofollow sponsored">Купить книгу · 1 990 ₽</a>
+          <div class="purchase-consent" id="purchase-consents-main" data-consent-block role="group" aria-labelledby="main-consent-title">
+            <p class="consent-title" id="main-consent-title">Перед переходом к оплате</p>
+            <div class="consent-item">
+              <input id="main-consent-offer" type="checkbox" data-consent="offer" autocomplete="off" aria-describedby="main-consent-alert">
+              <div class="consent-copy"><label for="main-consent-offer">Я ознакомился(ась) и принимаю </label><a data-internal href="offer.html" target="_blank" rel="noopener">Публичную оферту</a><span>, включая условия доступа и возврата.</span></div>
+            </div>
+            <div class="consent-item">
+              <input id="main-consent-privacy" type="checkbox" data-consent="privacy" autocomplete="off" aria-describedby="main-consent-alert">
+              <div class="consent-copy"><label for="main-consent-privacy">Я ознакомился(ась) с </label><a data-internal href="privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a><span>.</span></div>
+            </div>
+            <p class="consent-alert" id="main-consent-alert" aria-live="polite" hidden>Чтобы перейти к оплате, отметьте обе галочки.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1237,35 +1385,154 @@
 
   <footer>
     <div class="container footer-row">
-      <p>Материал носит информационно-образовательный характер и не является индивидуальной финансовой, инвестиционной или юридической рекомендацией. Георгий Арамович — авторский персонаж и собирательный образ.</p>
-      <a data-internal href="index.html">Вернуться к принципам →</a>
+      <div class="footer-copy">
+        <p>Материал носит информационно-образовательный характер и не является индивидуальной финансовой, инвестиционной или юридической рекомендацией. Георгий Арамович — авторский персонаж и собирательный образ.</p>
+        <nav class="footer-links" aria-label="Юридическая информация">
+          <a data-internal href="offer.html">Публичная оферта</a>
+          <a data-internal href="privacy.html">Политика обработки данных</a>
+        </nav>
+        <p class="seller-details">Продавец: ИП Воробьев Дмитрий Михайлович · ИНН 331701101648 · ОГРНИП 324330000018952 · <a href="mailto:Divor007@yandex.ru">Divor007@yandex.ru</a></p>
+      </div>
+      <a class="footer-back" data-internal href="index.html">Вернуться к принципам →</a>
     </div>
   </footer>
 
   <div class="mobile-buy" aria-label="Купить книгу">
-    <span>«Правила денег»<br>1 990 ₽</span>
-    <a class="btn" data-pay href="https://app.lava.top/products/356633a5-336a-48ff-8fd7-8bb95dea2810" rel="nofollow sponsored">Получить</a>
+    <div class="mobile-buy-copy"><span>«Правила денег»<br>1 990 ₽</span><a data-internal href="offer.html">Оферта и возвраты</a></div>
+    <a class="btn" data-pay href="#purchase-consents-main" rel="nofollow sponsored">Купить</a>
   </div>
 
   <script>
     const PAYMENT_URL = "https://app.lava.top/products/356633a5-336a-48ff-8fd7-8bb95dea2810";
+    const ALLOWED_TRACKING_PARAMS = new Set([
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_term",
+      "utm_content",
+      "utm_id",
+      "utm_source_platform",
+      "utm_creative_format",
+      "utm_marketing_tactic",
+      "gclid",
+      "yclid"
+    ]);
+
+    function isAllowedTrackingParam(key) {
+      return ALLOWED_TRACKING_PARAMS.has(key.toLowerCase());
+    }
 
     function withCurrentQuery(target) {
       const url = new URL(target, window.location.href);
       const current = new URLSearchParams(window.location.search);
       current.forEach((value, key) => {
-        if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+        const normalizedKey = key.toLowerCase();
+        if (isAllowedTrackingParam(normalizedKey) && !url.searchParams.has(normalizedKey)) {
+          url.searchParams.set(normalizedKey, value);
+        }
       });
       return url.toString();
     }
 
-    document.querySelectorAll("[data-pay]").forEach((link) => {
-      link.href = withCurrentQuery(PAYMENT_URL);
-    });
-
     document.querySelectorAll("[data-internal]").forEach((link) => {
       link.href = withCurrentQuery(link.getAttribute("href"));
     });
+
+    const payLinks = Array.from(document.querySelectorAll("[data-pay]"));
+    const consentBlocks = Array.from(document.querySelectorAll("[data-consent-block]"));
+    const consentInputs = Array.from(document.querySelectorAll("[data-consent]"));
+    const mainConsentBlock = document.getElementById("purchase-consents-main");
+    const consentTypes = ["offer", "privacy"];
+    const paymentHref = withCurrentQuery(PAYMENT_URL);
+
+    // Согласия всегда запрашиваются явно и не предустанавливаются скриптом.
+    consentInputs.forEach((input) => { input.checked = false; });
+
+    function allConsentsGranted() {
+      return consentTypes.every((type) =>
+        consentInputs.some((input) => input.dataset.consent === type && input.checked)
+      );
+    }
+
+    function clearConsentError(block) {
+      block.classList.remove("has-error");
+      const alert = block.querySelector(".consent-alert");
+      if (alert) alert.hidden = true;
+      block.querySelectorAll("[data-consent]").forEach((input) => {
+        input.removeAttribute("aria-invalid");
+      });
+    }
+
+    function updateConsentInterface() {
+      const complete = allConsentsGranted();
+
+      consentBlocks.forEach((block) => {
+        block.classList.toggle("is-complete", complete);
+        if (complete) {
+          clearConsentError(block);
+        } else if (block.classList.contains("has-error")) {
+          block.querySelectorAll("[data-consent]").forEach((input) => {
+            if (input.checked) input.removeAttribute("aria-invalid");
+            else input.setAttribute("aria-invalid", "true");
+          });
+        }
+      });
+
+      payLinks.forEach((link) => {
+        link.href = complete ? paymentHref : "#purchase-consents-main";
+        if (complete) {
+          link.removeAttribute("aria-describedby");
+        } else {
+          const localScope = link.closest(".hero-copy, .price-card");
+          const localTitle = localScope ? localScope.querySelector(".consent-title") : null;
+          link.setAttribute("aria-describedby", localTitle ? localTitle.id : "main-consent-title");
+        }
+      });
+    }
+
+    function showConsentError(block) {
+      consentBlocks.forEach(clearConsentError);
+      block.classList.add("has-error");
+
+      const missing = Array.from(block.querySelectorAll("[data-consent]")).filter(
+        (input) => !input.checked
+      );
+      missing.forEach((input) => input.setAttribute("aria-invalid", "true"));
+
+      const alert = block.querySelector(".consent-alert");
+      if (alert) alert.hidden = false;
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      block.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+
+      if (missing[0]) {
+        window.setTimeout(() => missing[0].focus({ preventScroll: true }), reduceMotion ? 0 : 260);
+      }
+    }
+
+    consentInputs.forEach((input) => {
+      input.addEventListener("change", () => {
+        consentInputs.forEach((duplicate) => {
+          if (duplicate.dataset.consent === input.dataset.consent) {
+            duplicate.checked = input.checked;
+          }
+        });
+        updateConsentInterface();
+      });
+    });
+
+    payLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (allConsentsGranted()) return;
+
+        event.preventDefault();
+        const localScope = link.closest(".hero-copy, .price-card");
+        const localBlock = localScope ? localScope.querySelector("[data-consent-block]") : null;
+        showConsentError(localBlock || mainConsentBlock || consentBlocks[0]);
+      });
+    });
+
+    updateConsentInterface();
 
     const progressBar = document.getElementById("progressBar");
     function updateProgress() {

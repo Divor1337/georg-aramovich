@@ -3,28 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#123c32">
+  <meta name="theme-color" content="#4e1e2b">
   <title>Политика обработки персональных данных — Георгий Арамович</title>
   <meta name="description" content="Политика обработки персональных данных ИП Воробьева Дмитрия Михайловича для сайта проекта «Георгий Арамович».">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <style>
     :root {
-      --forest: #123c32;
-      --forest-deep: #09271f;
-      --forest-soft: #1b5043;
-      --cream: #f6f0e3;
-      --cream-deep: #e9dfc9;
-      --paper: #fffdf8;
-      --ink: #17211d;
-      --muted: #64716b;
-      --gold: #c7a45b;
-      --gold-light: #ead7a8;
-      --line: rgba(18, 60, 50, .14);
-      --shadow: 0 24px 70px rgba(9, 39, 31, .10);
+      --forest: #6a2a3a;
+      --forest-deep: #4e1e2b;
+      --forest-soft: #7d4350;
+      --cream: #f2ece3;
+      --cream-deep: #e7dccd;
+      --paper: #fffaf3;
+      --ink: #211c1a;
+      --muted: #5a4f49;
+      --gold: #9b7682;
+      --gold-light: #d5aeb7;
+      --line: rgba(106, 42, 58, .14);
+      --shadow: 0 24px 70px rgba(45, 28, 24, .10);
       --container: 1160px;
     }
 
@@ -48,7 +49,7 @@
         radial-gradient(900px 520px at 92% 2%, rgba(199,164,91,.17), transparent 62%),
         radial-gradient(800px 500px at -5% 25%, rgba(18,60,50,.08), transparent 68%),
         var(--cream);
-      font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Hanken Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -157,7 +158,7 @@
 
     h1, h2, h3 {
       max-width: 100%;
-      font-family: "Cormorant Garamond", Georgia, serif;
+      font-family: "Fraunces", Georgia, serif;
       text-wrap: balance;
       overflow-wrap: break-word;
       word-break: normal;
@@ -264,7 +265,7 @@
     .toc a::before {
       content: counter(toc, decimal-leading-zero);
       color: var(--gold);
-      font-family: "Cormorant Garamond", Georgia, serif;
+      font-family: "Fraunces", Georgia, serif;
       font-size: 15px;
       font-weight: 700;
     }
@@ -546,13 +547,23 @@
       .contact-card { color: #000; background: #fff; }
       .contact-card h2, .contact-card strong, .contact-card p, .contact-card li { color: #000; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
 
 <body>
   <header class="site-header">
     <div class="container nav">
-      <a class="back" href="index.html">← На главную</a>
+      <a class="back js-preserve-query" href="index.html">← На главную</a>
       <div class="status">Официальный документ</div>
     </div>
   </header>
@@ -567,7 +578,7 @@
             <p class="hero-lead">Настоящая Политика объясняет, какие сведения могут обрабатываться при использовании сайта, Telegram, оплате через Lava и обращении в поддержку, для чего они нужны и как пользователь может реализовать свои права.</p>
           </div>
           <div class="hero-meta">
-            <div class="meta-item"><span>Редакция</span><strong>16 июля 2026 года</strong></div>
+            <div class="meta-item"><span>Редакция</span><strong>19 июля 2026 года</strong></div>
             <div class="meta-item"><span>Оператор</span><strong>ИП Воробьев Д. М.</strong></div>
             <div class="meta-item"><span>Сайт</span><strong>georg-aramovich.vercel.app</strong></div>
           </div>
@@ -621,7 +632,7 @@
             <div class="detail"><span>ОГРНИП</span><strong>324330000018952</strong></div>
             <div class="detail"><span>Email для обращений</span><a href="mailto:Divor007@yandex.ru">Divor007@yandex.ru</a></div>
             <div class="detail"><span>Сайт</span><a href="https://georg-aramovich.vercel.app">https://georg-aramovich.vercel.app</a></div>
-            <div class="detail"><span>Дата редакции</span><strong>16.07.2026</strong></div>
+            <div class="detail"><span>Дата редакции</span><strong>19.07.2026</strong></div>
           </div>
         </section>
 
@@ -869,7 +880,7 @@
         <section class="card contact-card" id="final">
           <span class="section-number">Раздел 16</span>
           <h2>Заключительные положения</h2>
-          <p>16.1. Политика действует с 16 июля 2026 года до её замены новой редакцией. Актуальная версия размещается по постоянному адресу на сайте Оператора.</p>
+          <p>16.1. Политика действует с 19 июля 2026 года до её замены новой редакцией. Актуальная версия размещается по постоянному адресу на сайте Оператора.</p>
           <p>16.2. Оператор вправе обновить Политику при изменении закона, способов обработки, состава сервисов или продукта. Новая редакция применяется с даты публикации, если в ней не указан иной срок. Существенные изменения не уменьшают права пользователя и не легализуют задним числом обработку, для которой требовалось отдельное согласие.</p>
           <p>16.3. Вопросы, обращения и требования по персональным данным направляются Оператору:</p>
           <ul>
@@ -888,11 +899,31 @@
     <div class="container footer-row">
       <p>© 2026 ИП Воробьев Дмитрий Михайлович · ИНН 331701101648 · ОГРНИП 324330000018952</p>
       <nav class="footer-nav" aria-label="Юридическая информация">
-        <a href="offer.html">Публичная оферта</a>
-        <a href="next.html">Описание книги</a>
-        <a href="index.html">На главную →</a>
+        <a class="js-preserve-query" href="offer.html">Публичная оферта</a>
+        <a class="js-preserve-query" href="next.html">Описание книги</a>
+        <a class="js-preserve-query" href="index.html">На главную →</a>
       </nav>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const allowedParams = new Set([
+        "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",
+        "utm_source_platform", "utm_creative_format", "utm_marketing_tactic", "gclid", "yclid"
+      ]);
+      const allowedScenarios = new Set(["fire", "evaporation", "whisper", "fog"]);
+      const current = new URLSearchParams(window.location.search);
+      document.querySelectorAll(".js-preserve-query").forEach((link) => {
+        const target = new URL(link.getAttribute("href"), window.location.href);
+        current.forEach((value, key) => {
+          const normalized = key.toLowerCase();
+          if (allowedParams.has(normalized)) target.searchParams.set(normalized, value.slice(0, 200));
+          if (normalized === "scenario" && allowedScenarios.has(value)) target.searchParams.set("scenario", value);
+        });
+        link.href = target.toString();
+      });
+    })();
+  </script>
 </body>
 </html>
